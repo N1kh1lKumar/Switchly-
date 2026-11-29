@@ -30,16 +30,20 @@ public class Flag {
     @Column(name = "enabled")
     private boolean enabled;
 
+    @Column(name = "description")
+    private String description;
+
     protected Flag() {
         // for JPA
     }
 
-    public Flag(UUID id, UUID organizationId, UUID projectId, String key, String name, boolean enabled) {
+    public Flag(UUID id, UUID organizationId, UUID projectId, String key, String name, String description, boolean enabled) {
         this.id = id;
         this.organizationId = organizationId;
         this.projectId = projectId;
         this.key = key;
         this.name = name;
+        this.description = description;
         this.enabled = enabled;
     }
 
@@ -49,6 +53,10 @@ public class Flag {
     public String getKey() { return key; }
     public String getName() { return name; }
     public boolean isEnabled() { return enabled; }
+
+    public String getDescription() {return description; }
+
+    public void setDescription(String description) {this.description = description; }
 
     public void setEnabled(boolean enabled) { this.enabled = enabled; }
 }
