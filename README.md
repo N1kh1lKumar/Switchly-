@@ -26,7 +26,6 @@ Switchly lets other companies' applications turn features on and off remotely, w
 | [`docs/design.md`](docs/design.md) | Requirements, domain model, database schema, full API spec, the evaluation contract, why Redis, security |
 | [`docs/architecture.md`](docs/architecture.md) | Monolith vs microservices, modules, how the AWS infrastructure grows, what works after each session |
 | [`docs/ui-screens.md`](docs/ui-screens.md) | Every screen, for both personas, end to end |
-| [`docs/sessions/`](docs/sessions/) | Notes for each session |
 
 ## Tech stack
 
@@ -49,17 +48,3 @@ switchly/
 ├── infra/        # Docker Compose, deploy scripts
 └── docs/         # you are here
 ```
-
-Folders appear as the course reaches them.
-
-## Course sessions
-
-| Phase | Sessions |
-| --- | --- |
-| **0 — Foundations** | 1 What are we building · 2 Data modeling & multi-tenancy · 3 Deployed to AWS on day one |
-| **1 — Backend core** | 4 Orgs, projects, environments · 5 Boolean flags · 6 Config flags · 7 Authentication · 8 Roles & tenant isolation · 9 API keys |
-| **2 — Frontend** | 10 Frontend foundations · 11 Flags console · 12 Config flags & keys UI · 13 Owner console · 14 UX polish |
-| **3 — Make it real** | 15 Evaluation engine · 16 Client SDK · 17 Demo app · 18 Caching |
-| **4 — AI layer** | 19 AI flag creation · 20 AI search |
-| **5 — Hardening** | 21 Testing · 22 Security · 23 Real AWS infrastructure · 24 CI/CD |
-| **6 — Capstone** | 25 Demo day |
