@@ -8,5 +8,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
-    open-in-view: false
-    show-sql: true
+
+switchly:
+  jwt:
+    secret: j9.s]U,6G?3%XQW^l%=9AVMT$Z@<+zZeYtbX8&q0H2M
+    expiry-minutes: 60
