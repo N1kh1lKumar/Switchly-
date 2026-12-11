@@ -1,7 +1,7 @@
 package live.switchly.api.controller;
 
 import live.switchly.api.model.Organization;
-import live.switchly.api.service.AccessService;
+import live.switchly.api.service.PermissionService;
 import live.switchly.api.service.OrganizationService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,16 +15,16 @@ import java.util.List;
 public class AdminController {
 
     private final OrganizationService organizationService;
-    private final AccessService accessService;
+    private final PermissionService permissionService;
 
-    public AdminController(OrganizationService organizationService, AccessService accessService) {
+    public AdminController(OrganizationService organizationService, PermissionService permissionService) {
         this.organizationService = organizationService;
-        this.accessService = accessService;
+        this.permissionService = permissionService;
     }
 
     @GetMapping("/orgs")
     public List<Organization> getAllOrganizations() {
-        accessService.checkPlatformOwner();
+        permissionService.checkPlatformOwner();
         return organizationService.findAll();
     }
 }

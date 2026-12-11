@@ -3,7 +3,7 @@ package live.switchly.api.controller;
 import live.switchly.api.dto.CreateFlagRequest;
 import live.switchly.api.dto.FlagResponse;
 import live.switchly.api.dto.UpdateFlagStateRequest;
-import live.switchly.api.service.AccessService;
+import live.switchly.api.service.PermissionService;
 import live.switchly.api.service.FlagService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -24,29 +24,29 @@ import java.util.UUID;
 public class FlagController {
 
     private final FlagService flagService;
-    private final AccessService accessService;
+    private final PermissionService permissionService;
 
-    public FlagController(FlagService flagService, AccessService accessService) {
+    public FlagController(FlagService flagService, PermissionService permissionService) {
         this.flagService = flagService;
-        this.accessService = accessService;
+        this.permissionService = permissionService;
     }
 
     @PostMapping("/projects/{projectId}/flags")
     @ResponseStatus(HttpStatus.CREATED)
     public FlagResponse create(@PathVariable UUID projectId, @Valid @RequestBody CreateFlagRequest request) {
-        accessService.checkProject(projectId);
+        permissionService.checkProject(projectId);
         return flagService.create(projectId, request.key(), request.name());
     }
 
     @GetMapping("/projects/{projectId}/flags")
     public List<FlagResponse> getAllForProject(@PathVariable UUID projectId) {
-        accessService.checkProject(projectId);
+        permissionService.checkProject(projectId);
         return flagService.getAllForProject(projectId);
     }
 
     @GetMapping("/flags/{flagId}")
     public FlagResponse getById(@PathVariable UUID flagId) {
-        accessService.checkFlag(flagId);
+        permissionService.checkFlag(flagId);
         return flagService.getById(flagId);
     }
 
@@ -54,7 +54,7 @@ public class FlagController {
     public FlagResponse setState(@PathVariable UUID flagId,
                                  @PathVariable UUID environmentId,
                                  @Valid @RequestBody UpdateFlagStateRequest request) {
-        accessService.checkFlag(flagId);
+        permissionService.checkFlag(flagId);
         return flagService.setEnabled(flagId, environmentId, request.enabled());
     }
 }

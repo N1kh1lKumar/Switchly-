@@ -21,7 +21,7 @@ import java.util.UUID;
 // Not a member of the organization → 404, exactly as if it didn't exist.
 // A member, but not allowed to do this → 403.
 @Service
-public class AccessService {
+public class PermissionService {
 
     private final CurrentUser currentUser;
     private final UserRepository userRepository;
@@ -29,11 +29,11 @@ public class AccessService {
     private final ProjectRepository projectRepository;
     private final FlagRepository flagRepository;
 
-    public AccessService(CurrentUser currentUser,
-                         UserRepository userRepository,
-                         MembershipRepository membershipRepository,
-                         ProjectRepository projectRepository,
-                         FlagRepository flagRepository) {
+    public PermissionService(CurrentUser currentUser,
+                             UserRepository userRepository,
+                             MembershipRepository membershipRepository,
+                             ProjectRepository projectRepository,
+                             FlagRepository flagRepository) {
         this.currentUser = currentUser;
         this.userRepository = userRepository;
         this.membershipRepository = membershipRepository;

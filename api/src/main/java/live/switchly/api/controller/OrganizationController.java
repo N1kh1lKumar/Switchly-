@@ -4,7 +4,7 @@ import live.switchly.api.dto.AddMemberRequest;
 import live.switchly.api.dto.MemberResponse;
 import live.switchly.api.model.Organization;
 import live.switchly.api.security.CurrentUser;
-import live.switchly.api.service.AccessService;
+import live.switchly.api.service.PermissionService;
 import live.switchly.api.service.AuthService;
 import live.switchly.api.service.OrganizationService;
 import jakarta.validation.Valid;
@@ -26,16 +26,16 @@ public class OrganizationController {
 
     private final OrganizationService organizationService;
     private final AuthService authService;
-    private final AccessService accessService;
+    private final PermissionService permissionService;
     private final CurrentUser currentUser;
 
     public OrganizationController(OrganizationService organizationService,
                                   AuthService authService,
-                                  AccessService accessService,
+                                  PermissionService permissionService,
                                   CurrentUser currentUser) {
         this.organizationService = organizationService;
         this.authService = authService;
-        this.accessService = accessService;
+        this.permissionService = permissionService;
         this.currentUser = currentUser;
     }
 
@@ -46,14 +46,14 @@ public class OrganizationController {
 
     @GetMapping("/orgs/{orgId}")
     public Organization getById(@PathVariable UUID orgId) {
-        accessService.checkOrganization(orgId);
+        permissionService.checkOrganization(orgId);
         return organizationService.findById(orgId);
     }
 
     @PostMapping("/orgs/{orgId}/members")
     @ResponseStatus(HttpStatus.CREATED)
     public MemberResponse addMember(@PathVariable UUID orgId, @Valid @RequestBody AddMemberRequest request) {
-        accessService.checkOrganizationAdmin(orgId);
+        permissionService.checkOrganizationAdmin(orgId);
         return authService.addMember(orgId, request);
     }
 }
