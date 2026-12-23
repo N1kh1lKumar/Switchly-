@@ -2,7 +2,8 @@
 
 **A multi-tenant feature flag platform — built from scratch, one session at a time.**
 
-Switchly lets other companies' applications turn features on and off remotely, without redeploying their code. It's the running project for a 25-session course on AI-first software engineering, and this repository grows as the course does.
+Switchly lets other companies' applications turn features on and off remotely, without redeploying their code. 
+
 
 > **Deploying code and releasing a feature are two different events. A feature flag is what separates them.**
 
